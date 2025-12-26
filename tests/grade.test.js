@@ -16,3 +16,9 @@ test("letter grade works", () => {
   expect(letterGrade(60)).toBe("D");
   expect(letterGrade(12)).toBe("F");
 });
+
+test("median works", () => {
+  const { median } = require("../src/grade");
+  expect(median([1, 3, 2])).toBe(2);
+  expect(median([1, 2, 3, 4])).toBe(2.5);
+});
