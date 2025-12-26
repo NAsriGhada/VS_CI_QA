@@ -28,3 +28,13 @@ function letterGrade(avg) {
 }
 
 module.exports = { average, min, max, letterGrade };
+
+function median(scores) {
+  if (!Array.isArray(scores) || scores.length === 0)
+    throw new Error("scores required");
+  const sorted = [...scores].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  if (sorted.length % 2 !== 0) return sorted[mid];
+  return (sorted[mid - 1] + sorted[mid]) / 2;
+}
+module.exports = { average, min, max, letterGrade, median };
